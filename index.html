@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Цена монеты</title>
+    <!-- 1. Подключаем официальный SDK Telegram -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: var(--tg-theme-bg-color, #ffffff);
+            --text-color: var(--tg-theme-text-color, #000000);
+            --hint-color: var(--tg-theme-hint-color, #707579);
+            --button-color: var(--tg-theme-button-color, #2ea6ff);
+            --button-text-color: var(--tg-theme-button-text-color, #ffffff);
+            --secondary-bg-color: var(--tg-theme-secondary-bg-color, #f1f1f1);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        h2 {
+            text-align: center;
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+        input {
+            padding: 14px 16px;
+            font-size: 16px;
+            border: 1px solid var(--secondary-bg-color);
+            border-radius: 12px;
+            background-color: var(--secondary-bg-color);
+            color: var(--text-color);
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        input::placeholder {
+            color: var(--hint-color);
+        }
+        button {
+            padding: 14px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--button-color);
+            color: var(--button-text-color);
+            cursor: pointer;
+            transition: opacity 0.2s;
+            width: 100%;
+        }
+        button:active {
+            opacity: 0.8;
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--secondary-bg-color);
+            border-radius: 12px;
+            text-align: center;
+            display: none; /* Скрыто по умолчанию */
+        }
+        .result.visible {
+            display: block;
+        }
+        .symbol {
+            font-size: 14px;
+            color: var(--hint-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+        .error {
+            color: #ff4d4f;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+        .error.visible {
+            display: block;
+        }
+        .loader {
+            text-align: center;
+            color: var(--hint-color);
+            display: none;
+        }
+        .loader.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Проверить цену</h2>
+        <input type="text" id="coinInput" placeholder="Например: BTC, ETH, SOL" autocomplete="off">
+        <button id="checkBtn">Узнать цену</button>
+        
+        <div id="loader" class="loader">Загрузка...</div>
+        <div id="error" class="error"></div>
+        
+        <div id="result" class="result">
+            <div class="symbol" id="resultSymbol"></div>
+            <div class="price" id="resultPrice"></div>
+        </div>
+    </div>
+
+    <script>
+        // 2. Инициализация Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Разворачиваем на весь экран
+
+        // Получаем доступ к элементам интерфейса
+        const coinInput = document.getElementById('coinInput');
+        const checkBtn = document.getElementById('checkBtn');
+        const resultDiv = document.getElementById('result');
+        const resultSymbol = document.getElementById('resultSymbol');
+        const resultPrice = document.getElementById('resultPrice');
+        const errorDiv = document.getElementById('error');
+        const loader = document.getElementById('loader');
+
+        // 3. Функция для получения цены
+        async function fetchPrice() {
+            // Сбрасываем предыдущие состояния
+            errorDiv.classList.remove('visible');
+            resultDiv.classList.remove('visible');
+            
+            const coin = coinInput.value.trim().toUpperCase();
+            if (!coin) {
+                showError('Пожалуйста, введите название монеты (например, BTC).');
+                return;
+            }
+
+            // Формируем торговую пару. Для простоты используем USDT.
+            const symbol = `${coin}USDT`;
+
+            // Показываем загрузку, блокируем кнопку
+            loader.classList.add('visible');
+            checkBtn.disabled = true;
+
+            try {
+                // 4. Запрос к публичному API Binance
+                // Эндпоинт не требует API-ключа.
+                const response = await fetch(
+                    `https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`
+                );
+
+                if (!response.ok) {
+                    // Если пара не найдена, Binance вернёт ошибку 400
+                    throw new Error(`Пара ${symbol} не найдена на Binance.`);
+                }
+
+                const data = await response.json();
+                
+                // 5. Отображение результата
+                resultSymbol.textContent = data.symbol;
+                // Форматируем цену, убирая лишние нули
+                const price = parseFloat(data.price);
+                resultPrice.textContent = `$ ${price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 })}`;
+                
+                resultDiv.classList.add('visible');
+
+                // Тактильный отклик (вибрация) в Telegram
+                if (tg.HapticFeedback) {
+                    tg.HapticFeedback.notificationOccurred('success');
+                }
+
+            } catch (error) {
+                // Обработка ошибок
+                let message = error.message;
+                // Уточняем сообщение для сетевых ошибок
+                if (message.includes('Failed to fetch')) {
+                    message = 'Ошибка сети. Проверьте подключение к интернету.';
+                }
+                showError(message);
+                if (tg.HapticFeedback) {
+                    tg.HapticFeedback.notificationOccurred('error');
+                }
+            } finally {
+                // Скрываем загрузку и разблокируем кнопку в любом случае
+                loader.classList.remove('visible');
+                checkBtn.disabled = false;
+            }
+        }
+
+        function showError(message) {
+            errorDiv.textContent = message;
+            errorDiv.classList.add('visible');
+        }
+
+        // 6. Обработчики событий
+        checkBtn.addEventListener('click', fetchPrice);
+        
+        // Позволяем нажать Enter для отправки
+        coinInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                fetchPrice();
+            }
+        });
+
+        // Фокус на поле ввода при открытии
+        coinInput.focus();
+    </script>
+</body>
+</html>
