@@ -6,14 +6,18 @@
     <title>Цена монеты</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
+        /* --- ЗАДАЕМ ТЕМНУЮ ТЕМУ ПО УМОЛЧАНИЮ --- */
         :root {
-            --bg-color: var(--tg-theme-bg-color, #ffffff);
-            --text-color: var(--tg-theme-text-color, #000000);
-            --hint-color: var(--tg-theme-hint-color, #707579);
-            --button-color: var(--tg-theme-button-color, #2ea6ff);
-            --button-text-color: var(--tg-theme-button-text-color, #ffffff);
-            --secondary-bg-color: var(--tg-theme-secondary-bg-color, #f1f1f1);
+            --bg-color: #1c1c1e;          /* Темный фон (как в Telegram) */
+            --text-color: #ffffff;        /* Белый текст */
+            --hint-color: #8e8e93;        /* Серый текст для подсказок */
+            --button-color: #0a84ff;      /* Ярко-синий цвет кнопок */
+            --button-text-color: #ffffff;
+            --secondary-bg-color: #2c2c2e;/* Темно-серый для полей ввода */
+            --border-color: #3a3a3c;      /* Границы */
+            --error-color: #ff453a;       /* Красный для ошибок */
         }
+        
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg-color);
@@ -42,7 +46,7 @@
         input {
             padding: 14px 16px;
             font-size: 16px;
-            border: 1px solid var(--secondary-bg-color);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
             background-color: var(--secondary-bg-color);
             color: var(--text-color);
@@ -81,7 +85,7 @@
         .divider::before, .divider::after {
             content: '';
             flex: 1;
-            border-bottom: 1px solid var(--secondary-bg-color);
+            border-bottom: 1px solid var(--border-color);
         }
         .divider::before { margin-right: 10px; }
         .divider::after { margin-left: 10px; }
@@ -92,13 +96,13 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background-color: transparent;
+            background-color: var(--secondary-bg-color);
             color: var(--text-color);
-            border: 1px solid var(--secondary-bg-color);
+            border: 1px solid var(--border-color);
             font-weight: 500;
         }
         .social-btn:active {
-            background-color: var(--secondary-bg-color);
+            background-color: var(--border-color);
         }
         
         .result {
@@ -113,7 +117,7 @@
         .symbol { font-size: 14px; color: var(--hint-color); text-transform: uppercase; }
         .price { font-size: 28px; font-weight: 700; margin-top: 5px; }
         
-        .error { color: #ff4d4f; text-align: center; margin-top: 10px; font-size: 14px; display: none; }
+        .error { color: var(--error-color); text-align: center; margin-top: 10px; font-size: 14px; display: none; }
         .error.visible { display: block; }
         
         .loader { text-align: center; color: var(--hint-color); display: none; }
@@ -121,8 +125,8 @@
 
         .logout-btn {
             background-color: transparent;
-            color: #ff4d4f;
-            border: 1px solid #ff4d4f;
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
             margin-top: 30px;
         }
 
@@ -130,33 +134,32 @@
         #oauthSimulator {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-color: #ffffff;
+            background-color: var(--bg-color);
             z-index: 9999;
             display: none;
             flex-direction: column;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
         #oauthSimulator.visible { display: flex; }
         
         .fake-browser-bar {
-            background-color: #f1f3f4;
+            background-color: var(--secondary-bg-color);
             padding: 10px 15px;
             display: flex;
             align-items: center;
             gap: 10px;
-            border-bottom: 1px solid #ddd;
+            border-bottom: 1px solid var(--border-color);
         }
         .fake-url-bar {
-            background: #fff;
+            background: var(--bg-color);
             padding: 8px 12px;
             border-radius: 20px;
             font-size: 13px;
-            color: #333;
+            color: var(--text-color);
             flex: 1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            border: 1px solid #e0e0e0;
+            border: 1px solid var(--border-color);
         }
         .oauth-content {
             flex: 1;
@@ -166,11 +169,11 @@
             justify-content: center;
             padding: 20px;
             text-align: center;
-            color: #333;
+            color: var(--text-color);
         }
         .spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #4285F4;
+            border: 4px solid var(--secondary-bg-color);
+            border-top: 4px solid var(--button-color);
             border-radius: 50%;
             width: 40px;
             height: 40px;
@@ -180,7 +183,7 @@
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .oauth-error-icon {
             font-size: 50px;
-            color: #d93025;
+            color: var(--error-color);
             margin-bottom: 15px;
         }
     </style>
@@ -228,9 +231,9 @@
     <!-- СКРЫТЫЙ ЭКРАН: Имитация браузера для OAuth -->
     <div id="oauthSimulator">
         <div class="fake-browser-bar">
-            <!-- Иконка закрытия (просто крестик) -->
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            <div class="fake-url-bar" id="fakeUrlBar">https://accounts.google.com/...</div>
+            <!-- Иконка закрытия -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-color);"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <div class="fake-url-bar" id="fakeUrlBar">https://...</div>
         </div>
         <div class="oauth-content" id="oauthContent">
             <!-- Содержимое будет меняться через JS -->
@@ -239,7 +242,13 @@
 
     <script>
         const tg = window.Telegram?.WebApp;
-        if (tg) { tg.ready(); tg.expand(); }
+        if (tg) { 
+            tg.ready(); 
+            tg.expand(); 
+            // Принудительно ставим темную тему в шапке Telegram (если поддерживается)
+            if (tg.setHeaderColor) tg.setHeaderColor('#1c1c1e');
+            if (tg.setBackgroundColor) tg.setBackgroundColor('#1c1c1e');
+        }
 
         // --- БЛОК АВТОРИЗАЦИИ ---
         const loginScreen = document.getElementById('loginScreen');
@@ -287,54 +296,42 @@
 
         checkAuth();
 
-        // --- БЛОК ИМИТАЦИИ OAuth (ВХОД ЧЕРЕЗ GOOGLE/GITHUB) ---
+        // --- БЛОК ИМИТАЦИИ OAuth ---
         const oauthSimulator = document.getElementById('oauthSimulator');
         const fakeUrlBar = document.getElementById('fakeUrlBar');
         const oauthContent = document.getElementById('oauthContent');
-        let oauthTimeout1, oauthTimeout2;
+        let oauthTimeout1;
 
         function startFakeOAuth(providerName, url) {
-            // Показываем экран фейкового браузера
             oauthSimulator.classList.add('visible');
-            
-            // Показываем фейковый адрес
             fakeUrlBar.textContent = `https://${url}?client_id=...&redirect_uri=...`;
             
-            // Шаг 1: Загрузка (спиннер)
             oauthContent.innerHTML = `
                 <div class="spinner"></div>
-                <div style="font-size: 15px; color: #555;">Перенаправление на серверы ${providerName}...</div>
+                <div style="font-size: 15px; color: var(--hint-color);">Перенаправление на серверы ${providerName}...</div>
             `;
 
             if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
 
-            // Шаг 2: Через 2.5 секунды показываем ошибку
             oauthTimeout1 = setTimeout(() => {
                 if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
                 
                 oauthContent.innerHTML = `
                     <div class="oauth-error-icon">⚠️</div>
                     <h3 style="margin: 0 0 10px 0; font-size: 18px;">Ошибка авторизации</h3>
-                    <p style="font-size: 14px; color: #555; margin: 0 0 20px 0; line-height: 1.4;">
+                    <p style="font-size: 14px; color: var(--hint-color); margin: 0 0 20px 0; line-height: 1.4;">
                         <b>Error 403: access_denied</b><br><br>
                         Приложение находится в режиме разработки. Использование OAuth через ${providerName} временно недоступно. Пожалуйста, используйте вход по логину и паролю.
                     </p>
-                    <button onclick="closeFakeOAuth()" style="max-width: 200px; background-color: #4285F4; margin: 0 auto;">Вернуться назад</button>
+                    <button onclick="closeFakeOAuth()" style="max-width: 200px; margin: 0 auto;">Вернуться назад</button>
                 `;
             }, 2500);
         }
 
         function closeFakeOAuth() {
-            // Очищаем таймеры, если пользователь закрыл раньше времени
             clearTimeout(oauthTimeout1);
-            clearTimeout(oauthTimeout2);
-            
             oauthSimulator.classList.remove('visible');
-            
-            // Возвращаем стандартный контент для следующего раза
-            setTimeout(() => {
-                oauthContent.innerHTML = '';
-            }, 300);
+            setTimeout(() => { oauthContent.innerHTML = ''; }, 300);
         }
 
         // --- БЛОК ТЕРМИНАЛА (ЦЕНА) ---
