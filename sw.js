@@ -1,4 +1,4 @@
-const CACHE_NAME = 'terminal-cache-v1';
+const CACHE_NAME = 'terminal-cache-v4'; // <-- ОБЯЗАТЕЛЬНО МЕНЯЙТЕ ЭТО ЧИСЛО КАЖДЫЙ РАЗ, КОГДА МЕНЯЕТЕ HTML
 const ASSETS = [
   './',
   './index.html',
