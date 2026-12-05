@@ -40,6 +40,17 @@
             padding: 4px 8px; border-radius: 6px; z-index: 1000; opacity: 0.8;
         }
 
+        /* --- ЭКРАН АВТОРИЗАЦИИ --- */
+        #loginScreen {
+            width: 100%; max-width: 400px; padding: 20px;
+            display: flex; flex-direction: column; gap: 15px; margin-top: 50px;
+        }
+        .divider { display: flex; align-items: center; text-align: center; color: var(--hint-color); font-size: 14px; margin: 10px 0; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-color); }
+        .divider::before { margin-right: 10px; } .divider::after { margin-left: 10px; }
+        .social-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background-color: var(--secondary-bg-color); color: var(--text-color); border: 1px solid var(--border-color); font-weight: 500; }
+        .social-btn:active { background-color: var(--border-color); }
+
         /* --- SIDEBAR --- */
         .menu-btn {
             position: fixed; top: 10px; left: 10px; z-index: 1001;
@@ -53,15 +64,9 @@
             z-index: 1002; transition: left 0.3s ease; padding: 20px; display: flex; flex-direction: column; gap: 10px;
         }
         .sidebar.open { left: 0; }
-        .sidebar-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);
-            z-index: 1001; display: none;
-        }
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001; display: none; }
         .sidebar-overlay.visible { display: block; }
-        .nav-item {
-            padding: 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
-            background: transparent; color: var(--text-color); border: none; text-align: left; width: 100%;
-        }
+        .nav-item { padding: 14px; border-radius: 10px; cursor: pointer; font-weight: 600; background: transparent; color: var(--text-color); border: none; text-align: left; width: 100%; }
         .nav-item.active { background: var(--button-color); color: var(--button-text-color); }
         .nav-item:hover:not(.active) { background: var(--border-color); }
 
@@ -71,36 +76,22 @@
         .tab.active { display: flex; }
         h2 { text-align: center; margin: 0 0 10px 0; font-weight: 600; font-size: 22px; }
 
-        input, select {
-            padding: 14px 16px; font-size: 16px; border: 1px solid var(--border-color);
-            border-radius: 12px; background-color: var(--secondary-bg-color); color: var(--text-color);
-            outline: none; width: 100%;
-        }
+        input, select { padding: 14px 16px; font-size: 16px; border: 1px solid var(--border-color); border-radius: 12px; background-color: var(--secondary-bg-color); color: var(--text-color); outline: none; width: 100%; }
         input::placeholder { color: var(--hint-color); }
-        button {
-            padding: 14px 16px; font-size: 16px; font-weight: 600; border: none;
-            border-radius: 12px; background-color: var(--button-color); color: var(--button-text-color);
-            cursor: pointer; transition: opacity 0.2s; width: 100%;
-        }
+        button { padding: 14px 16px; font-size: 16px; font-weight: 600; border: none; border-radius: 12px; background-color: var(--button-color); color: var(--button-text-color); cursor: pointer; transition: opacity 0.2s; width: 100%; }
         button:active { opacity: 0.8; }
         button:disabled { opacity: 0.5; cursor: not-allowed; }
         button.secondary { background-color: var(--secondary-bg-color); color: var(--text-color); border: 1px solid var(--border-color); }
         button.danger { background-color: transparent; color: var(--error-color); border: 1px solid var(--error-color); }
         button.success { background-color: var(--success-color); color: #000; }
 
-        /* --- JOURNAL --- */
+        /* --- JOURNAL & POSITION & SETTINGS --- */
         .journal-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-        .journal-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px; background: var(--secondary-bg-color); border-radius: 12px; border: 1px solid var(--border-color);
-        }
+        .journal-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--secondary-bg-color); border-radius: 12px; border: 1px solid var(--border-color); }
         .journal-item .symbol-name { font-weight: 700; font-size: 16px; }
-        .journal-item .price-mini { font-size: 14px; color: var(--hint-color); }
         .journal-actions { display: flex; gap: 10px; }
         .icon-btn { background: transparent; border: none; color: var(--hint-color); font-size: 18px; cursor: pointer; padding: 5px; }
-        .icon-btn:hover { color: var(--text-color); }
-
-        /* --- POSITION FORM --- */
+        
         .result { padding: 20px; background: var(--secondary-bg-color); border-radius: 12px; text-align: center; position: relative; display: none; }
         .result.visible { display: block; }
         .symbol-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
@@ -119,9 +110,7 @@
         .side-btn.active-long { background: rgba(50,215,75,0.2); border-color: var(--success-color); color: var(--success-color); }
         .side-btn.active-short { background: rgba(255,69,58,0.2); border-color: var(--error-color); color: var(--error-color); }
 
-        /* --- SETTINGS --- */
         .settings-group { background: var(--secondary-bg-color); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 15px; }
-        .settings-group h3 { margin-top: 0; margin-bottom: 15px; font-size: 18px; }
         .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
         .switch input { opacity: 0; width: 0; height: 0; }
         .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--border-color); transition: .4s; border-radius: 28px; }
@@ -129,135 +118,151 @@
         input:checked + .slider { background-color: var(--success-color); }
         input:checked + .slider:before { transform: translateX(22px); }
 
-        /* OAuth Simulator */
-        #oauthSimulator { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 9999; display: none; flex-direction: column; }
-        #oauthSimulator.visible { display: flex; }
-        .fake-browser-bar { background: var(--secondary-bg-color); padding: 10px 15px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-color); }
-        .fake-url-bar { background: var(--bg-color); padding: 8px 12px; border-radius: 20px; font-size: 13px; color: var(--text-color); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid var(--border-color); }
-        .oauth-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; color: var(--text-color); }
-        .spinner { border: 4px solid var(--secondary-bg-color); border-top: 4px solid var(--button-color); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 20px; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .oauth-error-icon { font-size: 50px; color: var(--error-color); margin-bottom: 15px; }
+        .error { color: var(--error-color); text-align: center; margin-top: 10px; font-size: 14px; display: none; }
+        .error.visible { display: block; }
     </style>
 </head>
 <body>
 
-    <!-- Меню и версия -->
-    <div class="menu-btn" id="menuBtn"><span></span><span></span><span></span></div>
-    <div class="version-tag">v5.0</div>
+    <!-- НОМЕР ВЕРСИИ -->
+    <div class="version-tag" id="versionTag" style="display:none;">v5.1</div>
 
-    <!-- Sidebar -->
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-    <div class="sidebar" id="sidebar">
-        <h2 style="margin-bottom: 20px; text-align: left; color: var(--button-color);">Меню</h2>
-        <button class="nav-item active" data-tab="terminalTab">📈 Терминал</button>
-        <button class="nav-item" data-tab="journalTab">⭐ Журнал</button>
-        <button class="nav-item" data-tab="settingsTab">⚙️ Настройки</button>
+    <!-- ЭКРАН 1: АВТОРИЗАЦИЯ -->
+    <div id="loginScreen">
+        <h2>Авторизация</h2>
+        <input type="text" id="usernameInput" placeholder="Логин" autocomplete="username">
+        <input type="password" id="passwordInput" placeholder="Пароль" autocomplete="current-password">
+        <button id="loginBtn">Войти</button>
+        <div id="loginError" class="error"></div>
+
+        <div class="divider"><span>или</span></div>
+
+        <button class="social-btn" onclick="startFakeOAuth('Google')">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Войти через Google
+        </button>
+        <button class="social-btn" onclick="startFakeOAuth('GitHub')">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            Войти через GitHub
+        </button>
     </div>
 
-    <!-- Основной контент -->
-    <div class="content">
+    <!-- ЭКРАН 2: ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+    <div id="appScreen" style="display: none; width: 100%; flex-direction: column; align-items: center;">
+        <!-- Меню и версия -->
+        <div class="menu-btn" id="menuBtn"><span></span><span></span><span></span></div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <div class="sidebar" id="sidebar">
+            <h2 style="margin-bottom: 20px; text-align: left; color: var(--button-color);">Меню</h2>
+            <button class="nav-item active" data-tab="terminalTab">📈 Терминал</button>
+            <button class="nav-item" data-tab="journalTab">⭐ Журнал</button>
+            <button class="nav-item" data-tab="settingsTab">⚙️ Настройки</button>
+        </div>
 
-        <!-- ТЕРМИНАЛ -->
-        <div id="terminalTab" class="tab active">
-            <h2>Терминал</h2>
-            <input type="text" id="coinInput" placeholder="Монета (например, BTC)" autocomplete="off">
-            <button id="checkBtn">Найти цену</button>
-            <div id="loader" style="display:none; text-align:center; color:var(--hint-color);">Загрузка...</div>
-            <div id="error" style="display:none; color:var(--error-color); text-align:center; font-size:14px;"></div>
+        <!-- Основной контент -->
+        <div class="content">
+            <!-- ТЕРМИНАЛ -->
+            <div id="terminalTab" class="tab active">
+                <h2>Терминал</h2>
+                <input type="text" id="coinInput" placeholder="Монета (например, BTC)" autocomplete="off">
+                <button id="checkBtn">Найти цену</button>
+                <div id="loader" style="display:none; text-align:center; color:var(--hint-color);">Загрузка...</div>
+                <div id="error" class="error"></div>
 
-            <div id="result" class="result">
-                <div class="symbol-header">
-                    <div class="symbol-name" id="resultSymbol">-</div>
-                    <div class="live-badge" id="liveBadge" style="display:none;"><div class="live-dot"></div> LIVE</div>
+                <div id="result" class="result">
+                    <div class="symbol-header">
+                        <div class="symbol-name" id="resultSymbol">-</div>
+                        <div class="live-badge" id="liveBadge" style="display:none;"><div class="live-dot"></div> LIVE</div>
+                    </div>
+                    <div class="price-big" id="resultPrice">0.00</div>
+                    <button id="openPosBtn" class="success" style="margin-top: 10px;">Открыть позицию</button>
                 </div>
-                <div class="price-big" id="resultPrice">0.00</div>
-                <button id="openPosBtn" class="success" style="margin-top: 10px;">Открыть позицию</button>
-            </div>
 
-            <!-- Форма открытия позиции -->
-            <div id="positionForm" style="display:none; flex-direction:column; gap:10px; margin-top:15px; background:var(--secondary-bg-color); padding:15px; border-radius:12px;">
-                <h3 style="margin:0; text-align:center;">Новая позиция</h3>
-                <div class="side-selector">
-                    <button class="side-btn active-long" id="sideLong">Long / Buy</button>
-                    <button class="side-btn" id="sideShort">Short / Sell</button>
-                </div>
-                <div class="form-group">
-                    <label>Сумма (USDT)</label>
-                    <input type="number" id="posAmount" placeholder="100" min="1" step="1">
-                </div>
-                <div class="form-group">
-                    <label>Плечо (x)</label>
-                    <input type="number" id="posLeverage" placeholder="10" min="1" max="100" step="1" value="10">
-                </div>
-                <div class="form-group">
-                    <label>Размер позиции (с плечом) = <span id="posTotalCalc">0</span> USDT</label>
-                </div>
-                <div class="row">
-                    <div class="form-group">
-                        <label>Take Profit (цена)</label>
-                        <input type="number" id="posTp" placeholder="Опционально" step="any">
+                <!-- Форма открытия позиции -->
+                <div id="positionForm" style="display:none; flex-direction:column; gap:10px; margin-top:15px; background:var(--secondary-bg-color); padding:15px; border-radius:12px;">
+                    <h3 style="margin:0; text-align:center;">Новая позиция</h3>
+                    <div class="side-selector">
+                        <button class="side-btn active-long" id="sideLong">Long / Buy</button>
+                        <button class="side-btn" id="sideShort">Short / Sell</button>
                     </div>
                     <div class="form-group">
-                        <label>Stop Loss (цена)</label>
-                        <input type="number" id="posSl" placeholder="Опционально" step="any">
+                        <label>Сумма (USDT)</label>
+                        <input type="number" id="posAmount" placeholder="100" min="1" step="1">
                     </div>
+                    <div class="form-group">
+                        <label>Плечо (x)</label>
+                        <input type="number" id="posLeverage" placeholder="10" min="1" max="100" step="1" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Размер позиции = <span id="posTotalCalc">0</span> USDT</label>
+                    </div>
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Take Profit</label>
+                            <input type="number" id="posTp" placeholder="Цена" step="any">
+                        </div>
+                        <div class="form-group">
+                            <label>Stop Loss</label>
+                            <input type="number" id="posSl" placeholder="Цена" step="any">
+                        </div>
+                    </div>
+                    <button id="submitOrderBtn" class="success">Подтвердить</button>
+                    <button id="cancelOrderBtn" class="secondary">Отмена</button>
+                    <div id="orderMsg" style="text-align:center; font-size:14px; margin-top:5px;"></div>
                 </div>
-                <button id="submitOrderBtn" class="success">Подтвердить ордер</button>
-                <button id="cancelOrderBtn" class="secondary">Отмена</button>
-                <div id="orderMsg" style="text-align:center; font-size:14px; margin-top:5px;"></div>
+            </div>
+
+            <!-- ЖУРНАЛ -->
+            <div id="journalTab" class="tab">
+                <h2>Журнал монет</h2>
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="journalInput" placeholder="Добавить монету (BTC)" style="flex:1;">
+                    <button id="addJournalBtn" style="width:auto; padding:0 20px;">+</button>
+                </div>
+                <div id="journalError" class="error"></div>
+                <ul id="journalList" class="journal-list"></ul>
+            </div>
+
+            <!-- НАСТРОЙКИ -->
+            <div id="settingsTab" class="tab">
+                <h2>Настройки API</h2>
+                <div class="settings-group">
+                    <h3>Bybit Demo Trading</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                        <span>Режим Demo (Виртуальные деньги)</span>
+                        <label class="switch">
+                            <input type="checkbox" id="demoModeToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label>API Key</label>
+                        <input type="password" id="apiKeyInput" placeholder="Вставьте ваш API Key">
+                    </div>
+                    <div class="form-group" style="margin-bottom:15px;">
+                        <label>API Secret</label>
+                        <input type="password" id="apiSecretInput" placeholder="Вставьте ваш Secret">
+                    </div>
+                    <button id="saveSettingsBtn">Сохранить ключи</button>
+                    <div id="settingsMsg" style="text-align:center; font-size:14px; margin-top:10px; color:var(--success-color);"></div>
+                </div>
+                <div style="font-size:12px; color:var(--hint-color); text-align:center;">
+                    ⚠️ Ключи хранятся локально в вашем браузере. Никогда не используйте ключи с правами на вывод средств.
+                </div>
+                <button id="logoutBtn" class="danger" style="margin-top:20px;">Выйти из аккаунта</button>
             </div>
         </div>
-
-        <!-- ЖУРНАЛ -->
-        <div id="journalTab" class="tab">
-            <h2>Журнал монет</h2>
-            <div style="display:flex; gap:10px;">
-                <input type="text" id="journalInput" placeholder="Добавить монету (BTC)" style="flex:1;">
-                <button id="addJournalBtn" style="width:auto; padding:0 20px;">+</button>
-            </div>
-            <div id="journalError" style="color:var(--error-color); font-size:14px; display:none;"></div>
-            <ul id="journalList" class="journal-list"></ul>
-        </div>
-
-        <!-- НАСТРОЙКИ -->
-        <div id="settingsTab" class="tab">
-            <h2>Настройки API</h2>
-            <div class="settings-group">
-                <h3>Bybit Demo Trading</h3>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                    <span>Режим Demo (Виртуальные деньги)</span>
-                    <label class="switch">
-                        <input type="checkbox" id="demoModeToggle" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                <div class="form-group" style="margin-bottom:10px;">
-                    <label>API Key</label>
-                    <input type="password" id="apiKeyInput" placeholder="Вставьте ваш API Key">
-                </div>
-                <div class="form-group" style="margin-bottom:15px;">
-                    <label>API Secret</label>
-                    <input type="password" id="apiSecretInput" placeholder="Вставьте ваш Secret">
-                </div>
-                <button id="saveSettingsBtn">Сохранить ключи</button>
-                <div id="settingsMsg" style="text-align:center; font-size:14px; margin-top:10px; color:var(--success-color);"></div>
-            </div>
-            <div style="font-size:12px; color:var(--hint-color); text-align:center;">
-                ⚠️ Ключи хранятся локально в вашем браузере (localStorage). Никогда не используйте ключи с правами на вывод средств.
-            </div>
-            <button id="logoutBtn" class="danger" style="margin-top:20px;">Выйти из аккаунта</button>
-        </div>
-
     </div>
 
-    <!-- OAuth Simulator (оставлен для совместимости) -->
-    <div id="oauthSimulator">
-        <div class="fake-browser-bar">
+    <!-- OAuth Simulator -->
+    <div id="oauthSimulator" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 9999; display: none; flex-direction: column;">
+        <div style="background: var(--secondary-bg-color); padding: 10px 15px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-color);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            <div class="fake-url-bar" id="fakeUrlBar">https://...</div>
+            <div id="fakeUrlBar" style="background: var(--bg-color); padding: 8px 12px; border-radius: 20px; font-size: 13px; color: var(--text-color); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid var(--border-color);">https://...</div>
         </div>
-        <div class="oauth-content" id="oauthContent"></div>
+        <div id="oauthContent" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; color: var(--text-color);"></div>
     </div>
 
     <script>
@@ -270,15 +275,25 @@
         let ws = null;
         let currentSymbol = 'BTCUSDT';
         let currentPrice = 0;
-        let positionSide = 'Buy'; // Buy or Sell
-        let isDemoMode = true; // По умолчанию Demo
+        let positionSide = 'Buy';
+        let isDemoMode = true;
 
         // --- Элементы ---
+        const loginScreen = document.getElementById('loginScreen');
+        const appScreen = document.getElementById('appScreen');
+        const usernameInput = document.getElementById('usernameInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const versionTag = document.getElementById('versionTag');
+
         const sidebar = document.getElementById('sidebar');
         const menuBtn = document.getElementById('menuBtn');
         const sidebarOverlay = document.getElementById('sidebarOverlay');
         const navItems = document.querySelectorAll('.nav-item');
         const tabs = document.querySelectorAll('.tab');
+        
         const coinInput = document.getElementById('coinInput');
         const checkBtn = document.getElementById('checkBtn');
         const loader = document.getElementById('loader');
@@ -299,15 +314,57 @@
         const submitOrderBtn = document.getElementById('submitOrderBtn');
         const cancelOrderBtn = document.getElementById('cancelOrderBtn');
         const orderMsg = document.getElementById('orderMsg');
+        
         const journalInput = document.getElementById('journalInput');
         const addJournalBtn = document.getElementById('addJournalBtn');
         const journalList = document.getElementById('journalList');
         const journalError = document.getElementById('journalError');
+        
         const demoModeToggle = document.getElementById('demoModeToggle');
         const apiKeyInput = document.getElementById('apiKeyInput');
         const apiSecretInput = document.getElementById('apiSecretInput');
         const saveSettingsBtn = document.getElementById('saveSettingsBtn');
         const settingsMsg = document.getElementById('settingsMsg');
+
+        const VALID_USERNAME = 'mansory333';
+        const VALID_PASSWORD = '2026';
+
+        // --- Авторизация ---
+        function checkAuth() {
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                loginScreen.style.display = 'none';
+                appScreen.style.display = 'flex';
+                versionTag.style.display = 'block';
+            } else {
+                loginScreen.style.display = 'flex';
+                appScreen.style.display = 'none';
+                versionTag.style.display = 'none';
+            }
+        }
+
+        loginBtn.addEventListener('click', () => {
+            if (usernameInput.value.trim() === VALID_USERNAME && passwordInput.value === VALID_PASSWORD) {
+                localStorage.setItem('isLoggedIn', 'true');
+                loginError.classList.remove('visible');
+                passwordInput.value = '';
+                checkAuth();
+                if (navigator.vibrate) navigator.vibrate(50);
+            } else {
+                loginError.textContent = 'Неверный логин или пароль';
+                loginError.classList.add('visible');
+                if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('apiKey');
+            localStorage.removeItem('apiSecret');
+            if (ws) ws.close();
+            checkAuth();
+        });
+
+        checkAuth();
 
         // --- Меню ---
         function toggleSidebar() {
@@ -327,59 +384,24 @@
             });
         });
 
-        // --- Авторизация (упрощенная) ---
-        const loginScreen = document.getElementById('loginScreen');
-        const appScreen = document.getElementById('appScreen');
-        const usernameInput = document.getElementById('usernameInput');
-        const passwordInput = document.getElementById('passwordInput');
-        const loginBtn = document.getElementById('loginBtn');
-        const loginError = document.getElementById('loginError');
-        const logoutBtn = document.getElementById('logoutBtn');
-        const VALID_USERNAME = 'mansory333';
-        const VALID_PASSWORD = '2026';
-
-        function checkAuth() {
-            if (localStorage.getItem('isLoggedIn') === 'true') {
-                if (loginScreen) loginScreen.style.display = 'none';
-                if (appScreen) appScreen.style.display = 'flex';
-            } else {
-                if (loginScreen) loginScreen.style.display = 'flex';
-                if (appScreen) appScreen.style.display = 'none';
-            }
+        // --- OAuth Имитация ---
+        function startFakeOAuth(provider) {
+            const sim = document.getElementById('oauthSimulator');
+            const content = document.getElementById('oauthContent');
+            document.getElementById('fakeUrlBar').textContent = `https://${provider.toLowerCase()}.com/login/oauth/authorize`;
+            sim.style.display = 'flex';
+            content.innerHTML = `<div style="border: 4px solid #2c2c2e; border-top: 4px solid #0a84ff; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 20px;"></div><div>Перенаправление...</div>`;
+            setTimeout(() => {
+                content.innerHTML = `<div style="font-size: 50px; color: #ff453a; margin-bottom: 15px;">⚠️</div><h3 style="margin: 0 0 10px 0; font-size: 18px;">Ошибка авторизации</h3><p style="font-size: 14px; color: #8e8e93; margin: 0 0 20px 0;">Error 403: access_denied<br><br>Используйте логин и пароль.</p><button onclick="document.getElementById('oauthSimulator').style.display='none'" style="max-width: 200px; margin: 0 auto; background: #0a84ff; color: white;">Вернуться назад</button>`;
+            }, 2500);
         }
-
-        if (loginBtn) {
-            loginBtn.addEventListener('click', () => {
-                if (usernameInput.value.trim() === VALID_USERNAME && passwordInput.value === VALID_PASSWORD) {
-                    localStorage.setItem('isLoggedIn', 'true');
-                    loginError.classList.remove('visible');
-                    checkAuth();
-                } else {
-                    loginError.textContent = 'Неверный логин или пароль';
-                    loginError.classList.add('visible');
-                }
-            });
-        }
-
-        logoutBtn.addEventListener('click', () => {
-            localStorage.removeItem('isLoggedIn');
-            localStorage.removeItem('apiKey');
-            localStorage.removeItem('apiSecret');
-            if (ws) ws.close();
-            checkAuth();
-        });
-
-        checkAuth();
 
         // --- Настройки ---
         function loadSettings() {
-            const key = localStorage.getItem('apiKey');
-            const secret = localStorage.getItem('apiSecret');
-            const demo = localStorage.getItem('isDemoMode');
-            if (key) apiKeyInput.value = key;
-            if (secret) apiSecretInput.value = secret;
-            if (demo !== null) {
-                isDemoMode = demo === 'true';
+            if (localStorage.getItem('apiKey')) apiKeyInput.value = localStorage.getItem('apiKey');
+            if (localStorage.getItem('apiSecret')) apiSecretInput.value = localStorage.getItem('apiSecret');
+            if (localStorage.getItem('isDemoMode') !== null) {
+                isDemoMode = localStorage.getItem('isDemoMode') === 'true';
                 demoModeToggle.checked = isDemoMode;
             }
         }
@@ -412,9 +434,7 @@
                 const li = document.createElement('li');
                 li.className = 'journal-item';
                 li.innerHTML = `
-                    <div>
-                        <div class="symbol-name">${sym}</div>
-                    </div>
+                    <div class="symbol-name">${sym}</div>
                     <div class="journal-actions">
                         <button class="icon-btn" onclick="selectFromJournal('${sym}')">📈</button>
                         <button class="icon-btn" onclick="removeFromJournal('${sym}')">❌</button>
@@ -442,7 +462,7 @@
         };
 
         addJournalBtn.addEventListener('click', async () => {
-            journalError.style.display = 'none';
+            journalError.classList.remove('visible');
             const coin = journalInput.value.trim().toUpperCase();
             if (!coin) return;
             const symbol = coin.endsWith('USDT') ? coin : coin + 'USDT';
@@ -450,9 +470,8 @@
             try {
                 const res = await fetch(`https://api.bybit.com/v5/market/instruments-info?category=linear&symbol=${symbol}`);
                 const data = await res.json();
-                if (data.retCode !== 0 || !data.result || data.result.list.length === 0) {
-                    throw new Error('Монета не найдена на Bybit Futures.');
-                }
+                if (data.retCode !== 0 || !data.result || data.result.list.length === 0) throw new Error('Монета не найдена.');
+                
                 let list = JSON.parse(localStorage.getItem('journal') || '[]');
                 if (!list.includes(symbol)) {
                     list.push(symbol);
@@ -461,17 +480,17 @@
                     journalInput.value = '';
                 } else {
                     journalError.textContent = 'Уже в журнале.';
-                    journalError.style.display = 'block';
+                    journalError.classList.add('visible');
                 }
             } catch (e) {
                 journalError.textContent = e.message;
-                journalError.style.display = 'block';
+                journalError.classList.add('visible');
             }
         });
 
         loadJournal();
 
-        // --- Терминал: WebSocket и цены ---
+        // --- Терминал ---
         function formatPrice(p) {
             const price = parseFloat(p);
             return `$ ${price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 })}`;
@@ -503,15 +522,14 @@
             currentSymbol = symbol;
 
             loader.style.display = 'block';
-            errorDiv.style.display = 'none';
+            errorDiv.classList.remove('visible');
             resultDiv.classList.remove('visible');
 
             try {
                 const res = await fetch(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${symbol}`);
                 const data = await res.json();
-                if (data.retCode !== 0 || !data.result || data.result.list.length === 0) {
-                    throw new Error('Пара не найдена.');
-                }
+                if (data.retCode !== 0 || !data.result || data.result.list.length === 0) throw new Error('Пара не найдена.');
+                
                 const last = data.result.list[0].lastPrice;
                 resultSymbol.textContent = symbol;
                 resultPrice.textContent = formatPrice(last);
@@ -520,7 +538,7 @@
                 startWS(symbol);
             } catch (e) {
                 errorDiv.textContent = e.message;
-                errorDiv.style.display = 'block';
+                errorDiv.classList.add('visible');
             } finally {
                 loader.style.display = 'none';
             }
@@ -562,7 +580,7 @@
         posAmount.addEventListener('input', calcTotal);
         posLeverage.addEventListener('input', calcTotal);
 
-        // --- Отправка ордера (Bybit Demo API) ---
+        // --- Отправка ордера (Bybit API) ---
         async function signRequest(params, secret) {
             const enc = new TextEncoder();
             const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -589,7 +607,7 @@
             const lev = parseFloat(posLeverage.value) || 10;
             const tp = posTp.value.trim();
             const sl = posSl.value.trim();
-            const qty = (amount * lev / currentPrice).toFixed(4); // Примерный расчет количества
+            const qty = (amount * lev / currentPrice).toFixed(4);
 
             const baseUrl = isDemoMode ? 'https://api-demo.bybit.com' : 'https://api.bybit.com';
 
@@ -598,81 +616,38 @@
             orderMsg.style.color = 'var(--hint-color)';
 
             try {
-                // 1. Установка плеча (опционально)
                 const ts = Date.now().toString();
                 const recvWindow = '5000';
-                const levPayload = JSON.stringify({
-                    category: 'linear',
-                    symbol: currentSymbol,
-                    buyLeverage: lev.toString(),
-                    sellLeverage: lev.toString()
-                });
+                
+                // 1. Плечо
+                const levPayload = JSON.stringify({ category: 'linear', symbol: currentSymbol, buyLeverage: lev.toString(), sellLeverage: lev.toString() });
                 const levSign = await signRequest(ts + apiKey + recvWindow + levPayload, apiSecret);
-
                 await fetch(`${baseUrl}/v5/position/set-leverage`, {
                     method: 'POST',
-                    headers: {
-                        'X-BAPI-API-KEY': apiKey,
-                        'X-BAPI-SIGN': levSign,
-                        'X-BAPI-TIMESTAMP': ts,
-                        'X-BAPI-RECV-WINDOW': recvWindow,
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'X-BAPI-API-KEY': apiKey, 'X-BAPI-SIGN': levSign, 'X-BAPI-TIMESTAMP': ts, 'X-BAPI-RECV-WINDOW': recvWindow, 'Content-Type': 'application/json' },
                     body: levPayload
                 });
 
-                // 2. Создание ордера
-                const orderPayload = {
-                    category: 'linear',
-                    symbol: currentSymbol,
-                    side: positionSide,
-                    orderType: 'Market',
-                    qty: qty,
-                    positionIdx: 0
-                };
-
+                // 2. Ордер
+                const orderPayload = { category: 'linear', symbol: currentSymbol, side: positionSide, orderType: 'Market', qty: qty, positionIdx: 0 };
                 const orderTs = Date.now().toString();
                 const orderSign = await signRequest(orderTs + apiKey + recvWindow + JSON.stringify(orderPayload), apiSecret);
-
                 const orderRes = await fetch(`${baseUrl}/v5/order/create`, {
                     method: 'POST',
-                    headers: {
-                        'X-BAPI-API-KEY': apiKey,
-                        'X-BAPI-SIGN': orderSign,
-                        'X-BAPI-TIMESTAMP': orderTs,
-                        'X-BAPI-RECV-WINDOW': recvWindow,
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'X-BAPI-API-KEY': apiKey, 'X-BAPI-SIGN': orderSign, 'X-BAPI-TIMESTAMP': orderTs, 'X-BAPI-RECV-WINDOW': recvWindow, 'Content-Type': 'application/json' },
                     body: JSON.stringify(orderPayload)
                 });
-
                 const orderData = await orderRes.json();
                 if (orderData.retCode !== 0) throw new Error(orderData.retMsg || 'Ошибка создания ордера');
 
-                // 3. Установка TP/SL (если указаны)
+                // 3. TP/SL
                 if (tp || sl) {
-                    const tpSlPayload = {
-                        category: 'linear',
-                        symbol: currentSymbol,
-                        takeProfit: tp || undefined,
-                        stopLoss: sl || undefined,
-                        positionIdx: 0,
-                        tpslMode: 'Full',
-                        tpTriggerBy: 'MarkPrice',
-                        slTriggerBy: 'MarkPrice'
-                    };
+                    const tpSlPayload = { category: 'linear', symbol: currentSymbol, takeProfit: tp || undefined, stopLoss: sl || undefined, positionIdx: 0, tpslMode: 'Full', tpTriggerBy: 'MarkPrice', slTriggerBy: 'MarkPrice' };
                     const tpSlTs = Date.now().toString();
                     const tpSlSign = await signRequest(tpSlTs + apiKey + recvWindow + JSON.stringify(tpSlPayload), apiSecret);
-
                     await fetch(`${baseUrl}/v5/position/trading-stop`, {
                         method: 'POST',
-                        headers: {
-                            'X-BAPI-API-KEY': apiKey,
-                            'X-BAPI-SIGN': tpSlSign,
-                            'X-BAPI-TIMESTAMP': tpSlTs,
-                            'X-BAPI-RECV-WINDOW': recvWindow,
-                            'Content-Type': 'application/json'
-                        },
+                        headers: { 'X-BAPI-API-KEY': apiKey, 'X-BAPI-SIGN': tpSlSign, 'X-BAPI-TIMESTAMP': tpSlTs, 'X-BAPI-RECV-WINDOW': recvWindow, 'Content-Type': 'application/json' },
                         body: JSON.stringify(tpSlPayload)
                     });
                 }
@@ -693,7 +668,6 @@
                 submitOrderBtn.disabled = false;
             }
         });
-
     </script>
 </body>
 </html>

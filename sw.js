@@ -1,4 +1,4 @@
-const CACHE_NAME = 'terminal-cache-v5'; // <-- ИЗМЕНИЛИ НА V5
+const CACHE_NAME = 'terminal-cache-v6'; // <-- ОБЯЗАТЕЛЬНО ПОМЕНЯЙТЕ НА V6
 const ASSETS = [
   './',
   './index.html',
