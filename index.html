@@ -2,41 +2,54 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Цена монеты</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Настройки для мобильных устройств (запрет зума) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Терминал</title>
+    
+    <!-- Настройки для PWA (установка на экран) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1c1c1e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <style>
-        /* --- ЗАДАЕМ ТЕМНУЮ ТЕМУ ПО УМОЛЧАНИЮ --- */
         :root {
-            --bg-color: #1c1c1e;          /* Темный фон (как в Telegram) */
-            --text-color: #ffffff;        /* Белый текст */
-            --hint-color: #8e8e93;        /* Серый текст для подсказок */
-            --button-color: #0a84ff;      /* Ярко-синий цвет кнопок */
+            --bg-color: #1c1c1e;
+            --text-color: #ffffff;
+            --hint-color: #8e8e93;
+            --button-color: #0a84ff;
             --button-text-color: #ffffff;
-            --secondary-bg-color: #2c2c2e;/* Темно-серый для полей ввода */
-            --border-color: #3a3a3c;      /* Границы */
-            --error-color: #ff453a;       /* Красный для ошибок */
+            --secondary-bg-color: #2c2c2e;
+            --border-color: #3a3a3c;
+            --error-color: #ff453a;
         }
         
+        * {
+            -webkit-tap-highlight-color: transparent; /* Убирает синюю рамку при клике на телефоне */
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
-            padding: 20px;
+            /* Используем dvh, чтобы корректно работало с адресной строкой Chrome на Android */
+            min-height: 100dvh; 
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
             box-sizing: border-box;
+            overscroll-behavior-y: contain; /* Отключает "резинку" при прокрутке */
         }
         .container {
             width: 100%;
             max-width: 400px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 15px;
+            box-sizing: border-box;
         }
         h2 {
             text-align: center;
@@ -45,7 +58,7 @@
         }
         input {
             padding: 14px 16px;
-            font-size: 16px;
+            font-size: 16px; /* Важно: 16px предотвращает авто-зум на iPhone */
             border: 1px solid var(--border-color);
             border-radius: 12px;
             background-color: var(--secondary-bg-color);
@@ -73,7 +86,6 @@
             opacity: 0.8;
         }
         
-        /* Разделитель "или" */
         .divider {
             display: flex;
             align-items: center;
@@ -90,7 +102,6 @@
         .divider::before { margin-right: 10px; }
         .divider::after { margin-left: 10px; }
 
-        /* Стили для кнопок соцсетей */
         .social-btn {
             display: flex;
             align-items: center;
@@ -200,7 +211,6 @@
 
         <div class="divider"><span>или</span></div>
 
-        <!-- Кнопки соцсетей -->
         <button class="social-btn" onclick="startFakeOAuth('Google', 'accounts.google.com')">
             <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
             Войти через Google
@@ -231,23 +241,18 @@
     <!-- СКРЫТЫЙ ЭКРАН: Имитация браузера для OAuth -->
     <div id="oauthSimulator">
         <div class="fake-browser-bar">
-            <!-- Иконка закрытия -->
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-color);"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             <div class="fake-url-bar" id="fakeUrlBar">https://...</div>
         </div>
-        <div class="oauth-content" id="oauthContent">
-            <!-- Содержимое будет меняться через JS -->
-        </div>
+        <div class="oauth-content" id="oauthContent"></div>
     </div>
 
     <script>
-        const tg = window.Telegram?.WebApp;
-        if (tg) { 
-            tg.ready(); 
-            tg.expand(); 
-            // Принудительно ставим темную тему в шапке Telegram (если поддерживается)
-            if (tg.setHeaderColor) tg.setHeaderColor('#1c1c1e');
-            if (tg.setBackgroundColor) tg.setBackgroundColor('#1c1c1e');
+        // Регистрация Service Worker для возможности установки (PWA)
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker зарегистрирован'))
+                .catch((err) => console.log('Ошибка регистрации SW:', err));
         }
 
         // --- БЛОК АВТОРИЗАЦИИ ---
@@ -282,10 +287,11 @@
                 loginError.classList.remove('visible');
                 passwordInput.value = '';
                 checkAuth();
+                if (navigator.vibrate) navigator.vibrate(50); // Вибрация для Android
             } else {
                 loginError.textContent = 'Неверный логин или пароль';
                 loginError.classList.add('visible');
-                if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+                if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
             }
         });
 
@@ -311,10 +317,10 @@
                 <div style="font-size: 15px; color: var(--hint-color);">Перенаправление на серверы ${providerName}...</div>
             `;
 
-            if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+            if (navigator.vibrate) navigator.vibrate(30);
 
             oauthTimeout1 = setTimeout(() => {
-                if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+                if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
                 
                 oauthContent.innerHTML = `
                     <div class="oauth-error-icon">⚠️</div>
@@ -366,14 +372,13 @@
                 const price = parseFloat(data.price);
                 resultPrice.textContent = `$ ${price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 })}`;
                 resultDiv.classList.add('visible');
-
-                if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+                if (navigator.vibrate) navigator.vibrate(50);
 
             } catch (error) {
                 let message = error.message;
                 if (message.includes('Failed to fetch')) message = 'Ошибка сети. Проверьте интернет.';
                 showError(message);
-                if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+                if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
             } finally {
                 loader.classList.remove('visible');
                 checkBtn.disabled = false;
